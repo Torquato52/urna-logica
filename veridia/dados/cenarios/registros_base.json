@@ -1,0 +1,149 @@
+{
+  "descricao": "Registros fictícios de Verídia. Empates propositais: mesmo horário em zonas diferentes (18:42:10) e mesma zona/seção/horário (z03 s014 18:42:10).",
+  "registros": [
+    {
+      "id_registro": "VR-0007",
+      "zona": 3,
+      "secao": 14,
+      "opcao": 24,
+      "timestamp": "18:40:02",
+      "status": "CONFERIDO",
+      "lote": "Z03"
+    },
+    {
+      "id_registro": "VR-0012",
+      "zona": 1,
+      "secao": 2,
+      "opcao": 11,
+      "timestamp": "17:05:44",
+      "status": "PENDENTE",
+      "lote": "Z01"
+    },
+    {
+      "id_registro": "VR-0019",
+      "zona": 3,
+      "secao": 14,
+      "opcao": 31,
+      "timestamp": "18:42:10",
+      "status": "CONFERIDO",
+      "lote": "Z03"
+    },
+    {
+      "id_registro": "VR-0023",
+      "zona": 2,
+      "secao": 7,
+      "opcao": 24,
+      "timestamp": "18:42:10",
+      "status": "DIVERGENTE",
+      "lote": "Z02"
+    },
+    {
+      "id_registro": "VR-0031",
+      "zona": 3,
+      "secao": 9,
+      "opcao": 17,
+      "timestamp": "17:58:30",
+      "status": "CONFERIDO",
+      "lote": "Z03"
+    },
+    {
+      "id_registro": "VR-0034",
+      "zona": 1,
+      "secao": 2,
+      "opcao": 24,
+      "timestamp": "16:59:01",
+      "status": "CONFERIDO",
+      "lote": "Z01"
+    },
+    {
+      "id_registro": "VR-0042",
+      "zona": 3,
+      "secao": 14,
+      "opcao": 11,
+      "timestamp": "18:42:10",
+      "status": "PENDENTE",
+      "lote": "Z03"
+    },
+    {
+      "id_registro": "VR-0048",
+      "zona": 2,
+      "secao": 7,
+      "opcao": 17,
+      "timestamp": "18:01:15",
+      "status": "CONFERIDO",
+      "lote": "Z02"
+    },
+    {
+      "id_registro": "VR-0055",
+      "zona": 1,
+      "secao": 5,
+      "opcao": 31,
+      "timestamp": "18:42:10",
+      "status": "CONFERIDO",
+      "lote": "Z01"
+    },
+    {
+      "id_registro": "VR-0061",
+      "zona": 3,
+      "secao": 9,
+      "opcao": 24,
+      "timestamp": "17:58:30",
+      "status": "DIVERGENTE",
+      "lote": "Z03"
+    },
+    {
+      "id_registro": "VR-0067",
+      "zona": 2,
+      "secao": 3,
+      "opcao": 11,
+      "timestamp": "17:30:00",
+      "status": "PENDENTE",
+      "lote": "Z02"
+    },
+    {
+      "id_registro": "VR-0073",
+      "zona": 3,
+      "secao": 1,
+      "opcao": 17,
+      "timestamp": "19:10:45",
+      "status": "CONFERIDO",
+      "lote": "Z03"
+    },
+    {
+      "id_registro": "VR-0081",
+      "zona": 3,
+      "secao": 14,
+      "opcao": 24,
+      "timestamp": "18:42:10",
+      "status": "PENDENTE",
+      "lote": "Z03"
+    },
+    {
+      "id_registro": "VR-0088",
+      "zona": 1,
+      "secao": 5,
+      "opcao": 24,
+      "timestamp": "17:12:20",
+      "status": "CONFERIDO",
+      "lote": "Z01"
+    },
+    {
+      "id_registro": "VR-0093",
+      "zona": 2,
+      "secao": 7,
+      "opcao": 31,
+      "timestamp": "17:59:59",
+      "status": "CONFERIDO",
+      "lote": "Z02"
+    },
+    {
+      "id_registro": "VR-0097",
+      "zona": 3,
+      "secao": 9,
+      "opcao": 11,
+      "timestamp": "18:20:05",
+      "status": "CONFERIDO",
+      "lote": "Z03"
+    }
+  ]
+}

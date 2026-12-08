@@ -1,0 +1,37 @@
+{
+  "nome": "Mapa de Verídia (final)",
+  "nao_dirigido": true,
+  "inicio": "A",
+  "destino": "F",
+  "energia_padrao": 20,
+  "glossario": {
+    "AUT": "código de autenticação",
+    "SEQ": "planilha de sequência dos lacres",
+    "PV": "porta do Centro de Validação"
+  },
+  "vertices": [
+    {"id": "A", "nome": "Central de Auditoria",   "descricao": "Sede da CIV. A equipe sai daqui."},
+    {"id": "B", "nome": "Arquivo Norte",          "descricao": "Guarda os registros recebidos das seções da zona norte."},
+    {"id": "C", "nome": "Arquivo Sul",            "descricao": "Guarda as cópias de conferência dos boletins."},
+    {"id": "D", "nome": "Unidade Leste",          "descricao": "Cartório da zona leste. Aqui a equipe recebe o código de autenticação (pista AUT).", "pista": "AUT"},
+    {"id": "E", "nome": "Unidade Oeste",          "descricao": "Cartório da zona oeste. Aqui a equipe recebe a planilha de sequência dos lacres (pista SEQ).", "pista": "SEQ"},
+    {"id": "G", "nome": "Arquivo Oeste",          "descricao": "Depósito das urnas lacradas. A portaria só deixa passar quem traz a planilha de lacres (SEQ)."},
+    {"id": "H", "nome": "Posto de Autenticação",  "descricao": "Sala técnica. Com o código AUT, o terminal daqui libera a porta do Centro de Validação (PV).", "terminal_porta": "PV"},
+    {"id": "I", "nome": "Depósito Central",       "descricao": "Almoxarifado de material de votação. Não tem nada para a auditoria e não leva a outro lugar."},
+    {"id": "F", "nome": "Centro de Validação",    "descricao": "Onde a trilha é conferida e o parecer é emitido. É o destino."}
+  ],
+  "arestas": [
+    {"origem": "A", "destino": "B", "custo": 1},
+    {"origem": "A", "destino": "C", "custo": 1},
+    {"origem": "B", "destino": "D", "custo": 2},
+    {"origem": "B", "destino": "I", "custo": 1},
+    {"origem": "C", "destino": "E", "custo": 1},
+    {"origem": "C", "destino": "G", "custo": 1, "requer_pista": "SEQ"},
+    {"origem": "E", "destino": "G", "custo": 1, "requer_pista": "SEQ"},
+    {"origem": "G", "destino": "H", "custo": 1, "requer_pista": "SEQ"},
+    {"origem": "D", "destino": "H", "custo": 1},
+    {"origem": "D", "destino": "E", "custo": 2},
+    {"origem": "G", "destino": "F", "custo": 1, "requer_porta": "PV"},
+    {"origem": "H", "destino": "F", "custo": 4, "requer_porta": "PV"}
+  ]
+}

@@ -1,0 +1,131 @@
+/* Urna Lógica · interface web — estilo simples, um tema só, foco em legibilidade. */
+
+:root {
+  --fundo: #f4f6f9;
+  --caixa: #ffffff;
+  --borda: #cfd6df;
+  --texto: #1b2430;
+  --fraco: #5b6777;
+  --azul: #1f6fb2;
+  --azul-claro: #e3effa;
+  --verde: #1e8a4c;
+  --verde-claro: #e3f5ea;
+  --vermelho: #c0392b;
+  --vermelho-claro: #fbe9e7;
+  --amarelo: #b7791f;
+  --mono: Consolas, "Courier New", monospace;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+h3 { font-size: 15px; margin: 16px 0 6px; }
+p { margin: 6px 0; line-height: 1.5; }
+code, pre { font-family: var(--mono); }
+pre { white-space: pre-wrap; background: var(--fundo); padding: 10px; border-radius: 6px; font-size: 13px; }
+
+/* Cabeçalho: nome do jogo (volta ao menu) e selos conquistados */
+.topo {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 16px; background: var(--caixa); border-bottom: 1px solid var(--borda);
+}
+.titulo { background: none; border: 0; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; color: var(--texto); }
+.selos { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--fraco); font-size: 13px; }
+.selo { padding: 2px 8px; border: 1px solid var(--borda); border-radius: 12px; }
+.selo.tem { border-color: var(--amarelo); color: var(--amarelo); font-weight: 600; }
+
+/* Blocos */
+.caixa { background: var(--caixa); border: 1px solid var(--borda); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+.intro { max-width: 75ch; }
+.fraco { color: var(--fraco); font-size: 13px; }
+.ok { color: var(--verde); }
+.duas-colunas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; align-items: start; }
+.tres-colunas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.mapa-colunas { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+@media (max-width: 860px) {
+  .duas-colunas, .tres-colunas, .mapa-colunas { grid-template-columns: 1fr; }
+}
+
+/* Botões */
+.btn {
+  font: inherit; padding: 7px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--borda); background: var(--caixa); color: var(--texto);
+}
+.btn:hover:not(:disabled) { border-color: var(--azul); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primario { background: var(--azul); border-color: var(--azul); color: #fff; }
+.btn.ativo { background: var(--azul-claro); border-color: var(--azul); font-weight: 600; }
+.btn.bloqueado { color: var(--vermelho); }
+.btn.grande { padding: 12px 16px; text-align: left; font-size: 16px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.menu { display: flex; flex-direction: column; gap: 8px; max-width: 420px; margin-top: 12px; }
+.lista-fases { display: flex; flex-direction: column; gap: 8px; }
+.fase-item { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.acoes { display: flex; flex-direction: column; gap: 6px; }
+
+/* Tela de fase */
+.barra-fase { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.abertura summary { cursor: pointer; font-weight: 600; }
+.citacao { white-space: pre-line; border-left: 3px solid var(--azul); padding-left: 10px; font-style: italic; }
+.objetivo { white-space: pre-line; line-height: 1.5; }
+.aviso { white-space: pre-wrap; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; border: 1px solid; line-height: 1.5; }
+.aviso.ok { background: var(--verde-claro); border-color: var(--verde); color: var(--texto); }
+.aviso.erro { background: var(--vermelho-claro); border-color: var(--vermelho); }
+.aviso.mono { font-family: var(--mono); font-size: 13px; }
+.aviso.selo-ganho { background: #fff7e6; border-color: var(--amarelo); white-space: normal; }
+
+/* Tabelas */
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+th, td { border-bottom: 1px solid var(--borda); padding: 5px 8px; text-align: left; }
+th { background: var(--fundo); }
+tr.violacao td { background: var(--vermelho-claro); }
+
+/* Fase 2: fichas da fila, pilha e listas */
+.fichas { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.ficha { font-family: var(--mono); padding: 4px 9px; border: 1px solid var(--borda); border-radius: 5px; background: var(--fundo); }
+.ficha.feita { border-color: var(--verde); background: var(--verde-claro); }
+.ficha.proxima { border-color: var(--azul); background: var(--azul-claro); font-weight: 700; }
+.pilha { font-family: var(--mono); margin: 6px 0; padding-left: 22px; }
+
+/* Fase 3: mapa */
+.estado { margin: 0; padding-left: 18px; line-height: 1.7; }
+.mapa { width: 100%; height: auto; }
+.mapa .aresta { stroke: #9aa6b4; stroke-width: 2.5; fill: none; }
+.mapa .aresta.cond { stroke-dasharray: 7 5; }
+.mapa .aresta.inativa { stroke: var(--vermelho); stroke-dasharray: 2 5; }
+.mapa .aresta.trilha { stroke: var(--azul); stroke-width: 4.5; }
+.mapa .rotulo-aresta { font-size: 12px; text-anchor: middle; fill: var(--texto); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.mapa .rotulo-aresta.req { fill: var(--amarelo); }
+.mapa .no circle { fill: #fff; stroke: #6b7787; stroke-width: 2.5; }
+.mapa .no text { text-anchor: middle; dominant-baseline: central; }
+.mapa .no .id { font-weight: 700; font-size: 16px; }
+.mapa .no .nome { font-size: 12px; fill: var(--fraco); }
+.mapa .no .extra { font-size: 11px; fill: var(--amarelo); }
+.mapa .no.atual circle { fill: var(--azul); stroke: var(--azul); }
+.mapa .no.atual .id { fill: #fff; }
+.mapa .no.pode { cursor: pointer; }
+.mapa .no.pode circle { stroke: var(--verde); fill: var(--verde-claro); }
+.mapa .no.bloq { cursor: pointer; }
+.mapa .no.bloq circle { stroke: var(--vermelho); }
+.mapa .no.destino circle { stroke-width: 4; }
+
+/* Fase 4: árvore AVL */
+.avl { width: 100%; height: auto; max-height: 420px; }
+.avl line { stroke: #9aa6b4; stroke-width: 2; }
+.avl rect { fill: var(--azul-claro); stroke: var(--azul); }
+.avl text { text-anchor: middle; font-family: var(--mono); font-size: 12px; font-variant-ligatures: none; }
+.avl .fb { fill: var(--fraco); font-size: 11px; }
+
+/* Resolver e Instruções */
+.form-solver { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.form-solver select, .form-solver input { font: inherit; padding: 5px; }
+.plano { margin: 10px 0; font-size: 14px; }
+.glossario { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+.glossario dt { font-weight: 700; }
+.glossario dd { margin: 0; }

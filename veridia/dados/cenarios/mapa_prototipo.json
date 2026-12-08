@@ -1,0 +1,28 @@
+{
+  "nome": "Protótipo (enunciado §7.1)",
+  "nao_dirigido": true,
+  "inicio": "A",
+  "destino": "F",
+  "energia_padrao": 10,
+  "glossario": {
+    "AUT": "código de autenticação",
+    "SEQ": "planilha de sequência dos lacres"
+  },
+  "vertices": [
+    {"id": "A", "nome": "Central de Auditoria", "descricao": "Ponto inicial."},
+    {"id": "B", "nome": "Arquivo Norte",        "descricao": "Guarda registros recebidos."},
+    {"id": "C", "nome": "Arquivo Sul",          "descricao": "Guarda cópias de conferência."},
+    {"id": "D", "nome": "Unidade Leste",        "descricao": "Possui uma pista de autenticação.", "pista": "AUT"},
+    {"id": "E", "nome": "Unidade Oeste",        "descricao": "Possui uma pista de sequência.",   "pista": "SEQ"},
+    {"id": "F", "nome": "Centro de Validação",  "descricao": "Destino da trilha."}
+  ],
+  "arestas": [
+    {"origem": "A", "destino": "B"},
+    {"origem": "A", "destino": "C"},
+    {"origem": "B", "destino": "D"},
+    {"origem": "C", "destino": "D"},
+    {"origem": "C", "destino": "E"},
+    {"origem": "D", "destino": "F"},
+    {"origem": "E", "destino": "F"}
+  ]
+}

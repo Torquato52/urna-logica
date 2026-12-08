@@ -1,0 +1,13 @@
+{
+  "nome": "A sequência de custódia (enunciado §6.3)",
+  "entrada": [
+    {"id": "E1", "descricao": "Lacre da urna da seção 014, conferido na abertura"},
+    {"id": "E2", "descricao": "Boletim de urna da seção 014 (zona 03)"},
+    {"id": "E3", "descricao": "Segunda via do boletim: cópia duplicada, não entra na cadeia"},
+    {"id": "E4", "descricao": "Comprovante de transmissão do boletim para a central"},
+    {"id": "E5", "descricao": "Anotação avulsa sem assinatura: não vale como prova"},
+    {"id": "E6", "descricao": "Termo de encerramento da seção 014"}
+  ],
+  "alvo": ["E2", "E4", "E1", "E6"],
+  "capacidade_pilha": 3
+}
